@@ -35,6 +35,15 @@ app:
         thumbnail-directory: ${THUMBNAIL_ROOT:./cache/thumbnails}
         thumbnail-size: 400
 
+    videos:
+        directory: Videos
+        thumbnail-directory: ${VIDEO_THUMBNAIL_ROOT:./cache/videos/thumbnails}
+        metadata-directory: ${VIDEO_METADATA_ROOT:./cache/videos/metadata}
+        thumbnail-size: 400
+        ffmpeg-path: ${FFMPEG_PATH:ffmpeg}
+        ffprobe-path: ${FFPROBE_PATH:ffprobe}
+        process-timeout-seconds: 30
+
 server:
     servlet:
         session:

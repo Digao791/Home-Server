@@ -172,6 +172,16 @@ export function UploadProvider({
                                 ['/api/photos', task.path]
                             ).catch(console.error);
                         }
+
+                        if (
+                            task.path === 'Videos' ||
+                            task.path.startsWith('Videos/')
+                        ) {
+
+                            void mutate(
+                                ['/api/videos', task.path]
+                            ).catch(console.error);
+                        }
                     }
                 }
             }
