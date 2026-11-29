@@ -46,17 +46,12 @@ public class PhotoController {
         @RequestParam String path
 
     ) throws IOException {
-        System.out.println(path);
 
         Path original = photoService.getPhoto(path);
 
-        System.out.println(original);
-        System.out.println(Files.exists(original));
         Path thumbnail =
             thumbnailService.getThumbnail(original);
 
-    System.out.println("Thumbnail path: " + thumbnail);
-    System.out.println("Thumbnail exists: " + Files.exists(thumbnail));
         return ResponseEntity.ok()
             .contentType(MediaType.IMAGE_JPEG)
             .contentLength(Files.size(thumbnail))
