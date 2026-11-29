@@ -162,6 +162,16 @@ export function UploadProvider({
                         void mutate(
                             ['/api/files', task.path]
                         ).catch(console.error);
+
+                        if (
+                            task.path === 'Photos' ||
+                            task.path.startsWith('Photos/')
+                        ) {
+
+                            void mutate(
+                                ['/api/photos', task.path]
+                            ).catch(console.error);
+                        }
                     }
                 }
             }

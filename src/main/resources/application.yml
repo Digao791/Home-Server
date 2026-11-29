@@ -30,6 +30,11 @@ app:
     storage:
         root: ${STORAGE_ROOT:./storage}
 
+    photos:
+        directory: Photos
+        thumbnail-directory: ${THUMBNAIL_ROOT:./cache/thumbnails}
+        thumbnail-size: 400
+
 server:
     servlet:
         session:

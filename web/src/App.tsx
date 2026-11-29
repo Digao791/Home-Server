@@ -10,6 +10,7 @@ import { ApplicationsPage } from './pages/ApplicationsPage';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { FilesPage } from './pages/FilesPage';
 import { MainLayout } from './layouts/MainLayout';
+import { PhotosPage } from './pages/PhotosPage';
 
 function PlaceholderPage({ title }: { title: string }) {
 
@@ -52,7 +53,7 @@ export default function App() {
 
                     <Route
                         path="photos"
-                        element={<PlaceholderPage title="Photos" />}
+                        element={<PhotosPage />}
                     />
 
                     <Route

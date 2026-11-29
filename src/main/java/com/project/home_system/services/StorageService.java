@@ -19,7 +19,6 @@ import java.util.List;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
@@ -101,6 +100,17 @@ public class StorageService {
                 "Could not create directory"
             );
         }
+    }
+
+    public Path getReadableFile(String path){
+        Path file = resolvePath(path);
+        if(!Files.isRegularFile(file) || !Files.isReadable(file)){
+            throw new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "File not found"
+            );
+        }
+        return file;
     }
 
     public FileResponse uploadFile(String path, MultipartFile file){
