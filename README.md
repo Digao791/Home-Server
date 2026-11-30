@@ -1,207 +1,88 @@
-# Home-Lab System
+# Home-System
 
-## Overview
+Home-System is a self-hosted home server management platform that centralizes personal applications, file storage, media libraries, system monitoring, and Docker container management through a single web interface.
 
-Home-Lab System is a self-hosted platform designed to centralize personal applications, system monitoring, and file management within a private home server environment.
-
-The project aims to transform a Raspberry Pi into a lightweight personal server, providing a centralized web interface for accessing applications, monitoring hardware resources, and managing personal files, photos, and videos.
-
-The system is designed to run in a containerized environment using Docker, allowing independent applications to coexist and communicate within the same infrastructure.
-
-## Project Objectives
-
-The main objectives of this project are:
-
-- Build a centralized dashboard for personal applications and services.
-- Monitor server hardware resources in real time.
-- Provide a private and self-hosted file storage solution.
-- Manage personal photos, videos, and documents.
-- Monitor the availability and health of independent applications.
-- Establish communication between containerized services.
-- Implement secure authentication and access control.
-- Maintain a lightweight architecture suitable for Raspberry Pi hardware.
-- Apply software engineering, system design, networking, and DevOps best practices.
-- Reduce dependency on external cloud storage services.
+Designed for local network environments and resource-constrained devices such as Raspberry Pi.
 
 ## Features
 
-### System Monitoring
-
-Monitor the hardware resources of the home server through a centralized dashboard.
-
-- CPU information and utilization.
-- CPU temperature, when supported by the hardware.
-- RAM capacity and utilization.
-- Storage capacity and utilization.
-- Operating system information.
-- System uptime.
-
-### Application Management
-
-Register and manage personal applications hosted within the home-lab environment.
-
-- Application registration.
-- Application description and access URL.
-- Custom application icons.
-- Application activation and deactivation.
-- HTTP health checks.
-- Response time monitoring.
-- Application availability status.
-
-Future improvements include automatic health checks, consolidated monitoring, and integration with other Docker containers.
-
-### File Management (Planned)
-
-Provide a centralized interface for storing and managing personal files.
-
-- File upload and download.
-- Directory creation and navigation.
-- File organization and deletion.
-- File metadata management.
-- Storage utilization monitoring.
-- External hard drive integration.
-
-Files will be stored directly on the server's filesystem, while relevant metadata will be managed through PostgreSQL.
-
-### Media Management (Planned)
-
-Provide a dedicated interface for accessing personal media.
-
-- Photo gallery.
-- Image previews and thumbnails.
-- Video playback.
-- Media organization.
-- Media metadata management.
-
-### Authentication and Security (Planned)
-
-Protect personal applications and stored information through secure authentication.
-
-- User authentication.
-- Password encryption using BCrypt.
-- Session-based authentication.
-- Protected API endpoints.
-- Secure file access.
-- CSRF protection.
-
-## System Architecture
-
-The project follows a modular architecture, separating application responsibilities while maintaining a lightweight infrastructure.
-
-The Home-Lab System acts as the central access point for independently deployed applications and personal storage services.
-
-```text
-                    User
-                      |
-                Web Dashboard
-                   (React)
-                      |
-                 REST API
-               (Spring Boot)
-                      |
-        +-------------+-------------+
-        |             |             |
-     System       Application      File
-    Monitoring    Management    Management
-        |             |             |
-     Hardware      External      External
-     Resources    Applications   Hard Drive
-                      |
-                 Docker Network
-
-              PostgreSQL Database
-```
-
-Independent applications, such as Finance System, will run in their own Docker containers and communicate with the Home-Lab System through HTTP when required.
+- **System Monitoring:** CPU, memory, temperature, storage, and uptime.
+- **Application Management:** application registration and health checks.
+- **File Management:** browse, upload, download, and organize files.
+- **Media Libraries:** photo galleries, video streaming, thumbnails, and metadata.
+- **Docker Management:** list images and containers, start, stop, and restart authorized containers.
+- **Security:** session-based authentication, CSRF protection, and restricted infrastructure access.
 
 ## Technology Stack
 
-| Technology | Purpose |
+| Layer | Technologies |
 |---|---|
-| Java 21 | Backend development |
-| Spring Boot | Backend framework |
-| Spring Web | REST API development |
-| Spring Data JPA | Database persistence |
-| Spring Security | Authentication and authorization |
-| PostgreSQL | Relational database |
-| Flyway | Database migrations |
-| OSHI | Hardware and operating system monitoring |
-| React | Frontend development |
-| TypeScript | Frontend programming language |
-| Docker | Application containerization |
-| Docker Compose | Container orchestration |
-| JUnit | Automated testing |
-| Mockito | Unit testing and dependency mocking |
-| GitHub Actions | Continuous integration |
-| Raspberry Pi | Target deployment platform |
+| Backend | Java 21, Spring Boot, Maven |
+| Frontend | React, TypeScript, Vite, SWR |
+| Database | PostgreSQL, Flyway |
+| Security | Spring Security, BCrypt |
+| Monitoring | OSHI |
+| Media Processing | Thumbnailator, FFmpeg, FFprobe |
+| Infrastructure | Docker, Docker Compose, HAProxy, Nginx |
 
-## Deployment Environment
+## Architecture
 
-The target deployment environment consists of a Raspberry Pi connected to an external hard drive.
+```mermaid
+flowchart LR
+    Browser --> Frontend["React / Nginx"]
+    Frontend --> Backend["Spring Boot"]
+    Backend --> Database["PostgreSQL"]
+    Backend --> Storage["File Storage"]
+    Backend --> Monitoring["OSHI"]
+    Backend --> Proxy["HAProxy"]
+    Proxy --> Docker["Docker Engine"]
+```
 
-The Raspberry Pi will be responsible for running the application containers, managing communication between services, and providing access to the home-lab dashboard.
+The backend centralizes business logic, authentication, filesystem operations, and infrastructure communication. Docker Engine access is restricted through an HAProxy gateway.
 
-The external hard drive will provide persistent storage for personal files, photos, videos, and documents.
+## Getting Started
 
-Docker Compose will be used to manage the infrastructure and simplify application deployment, configuration, and maintenance.
+### Prerequisites
 
-The system is initially intended for private local network usage.
+- Docker and Docker Compose.
+- Git.
 
-## Development Roadmap
+### Installation
 
-### Phase 1 — Backend Foundation
+```bash
+git clone https://github.com/Digao791/Home-Server.git
+cd Home-Server
+```
 
-- [x] Spring Boot project configuration.
-- [x] PostgreSQL integration.
-- [x] Database migration configuration.
-- [x] System monitoring API.
-- [x] Application management API.
-- [x] Continuous integration pipeline.
-- [ ] Automated test coverage improvements.
-- [ ] Application health check implementation.
+Create a `.env` file with the required credentials:
 
-### Phase 2 — Security
+```env
+DB_PASSWORD=your_database_password
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=your_secure_password
+```
 
-- [ ] User management.
-- [ ] Authentication and authorization.
-- [ ] Session management.
-- [ ] API endpoint protection.
+Build and start the application:
 
-### Phase 3 — Storage and Media
+```bash
+docker compose up -d --build
+```
 
-- [ ] File management API.
-- [ ] External storage integration.
-- [ ] Directory management.
-- [ ] Photo gallery.
-- [ ] Video streaming.
-- [ ] Backup and recovery strategy.
+Access the application through the configured frontend port.
 
-### Phase 4 — Frontend
+For local development without containerizing the backend and frontend, refer to the development guide.
 
-- [ ] React project configuration.
-- [ ] System monitoring dashboard.
-- [ ] Application dashboard.
-- [ ] Authentication interface.
-- [ ] File explorer.
-- [ ] Media gallery.
-- [ ] Responsive user interface.
+## Documentation
 
-### Phase 5 — Infrastructure and Deployment
+| Document | Description |
+|---|---|
+| [Architecture](docs/ARCHITECTURE.md) | System components and communication |
+| [Development](docs/DEVELOPMENT.md) | Development environment, implementation, and testing |
+| [Docker Integration](docs/DOCKER.md) | Docker Engine communication and container management |
+| [Security](docs/SECURITY.md) | Authentication, authorization, and infrastructure security |
+| [Deployment](docs/DEPLOYMENT.md) | Docker and Raspberry Pi deployment |
+| [Roadmap](docs/ROADMAP.md) | Planned features and improvements |
 
-- [ ] Backend Docker image.
-- [ ] Frontend Docker image.
-- [ ] ARM64-compatible builds.
-- [ ] Docker Compose deployment configuration.
-- [ ] Docker network integration.
-- [ ] Integration with personal applications.
-- [ ] Automatic application health monitoring.
-- [ ] Reverse proxy configuration.
-- [ ] Raspberry Pi deployment.
+## Project Objectives
 
-## Project Status
-
-**Under active development.**
-
-The project is being developed incrementally, prioritizing backend functionality, maintainability, security, and infrastructure reliability before introducing more advanced features.
-
-The long-term goal is to establish a reliable, extensible, and independent personal infrastructure capable of hosting multiple applications and managing personal digital resources through a single platform.
+Home-System combines practical home server functionality with software engineering concepts, including system design, service communication, REST APIs, infrastructure management, automated testing, and ARM64 deployment.
