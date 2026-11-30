@@ -49,6 +49,9 @@ app:
         hostname-path: ${HOST_HOSTNAME_PATH:/host/etc/hostname}
         os-release-path: ${HOST_OS_RELEASE_PATH:/host/etc/os-release}
 
+    docker:
+        enabled: ${DOCKER_ENABLED:false}
+        host-url: ${DOCKER_HOST_URL:http://localhost:2375}
 server:
     servlet:
         session:

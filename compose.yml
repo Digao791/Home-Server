@@ -3,7 +3,8 @@ services:
   database:
     image: postgres:18-alpine
     container_name: home-database
-
+    labels:
+      homesystem.protected = "true"
     environment:
       POSTGRES_DB: homesystem
       POSTGRES_USER: homesystem
@@ -38,7 +39,8 @@ services:
   api:
     image: home-system-api:1.0.0
     container_name: home-api
-
+    labels:
+      homesystem.protected = "true"
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/homesystem
       SPRING_DATASOURCE_USERNAME: homesystem
@@ -69,6 +71,9 @@ services:
       HOST_HOSTNAME_PATH: /host/etc/hostname
       HOST_OS_RELEASE_PATH: /host/etc/os-release
 
+      DOCKER_ENABLED: "true"
+      DOCKER_HOST_URL: http://docker-proxy:2375 
+
     volumes:
       - ./data/storage:/data/storage
       - ./data/cache:/data/cache
@@ -85,12 +90,14 @@ services:
 
     networks:
       - home-network
+      - docker-network
 
 
   web:
     image: home-system-web:1.0.0
     container_name: home-web
-
+    labels:
+      homesystem.protected = "true"
     ports:
       - "80:80"
 
@@ -104,11 +111,33 @@ services:
     networks:
       - home-network
 
+  docker-proxy:
+    image: haproxy:3.2-alpine
+    container_name: home-docker-proxy
+
+    user: "0:0"
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./infra/docker-proxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+
+    labels:
+      homesystem.protected: "true"
+
+    mem_limit: 64m
+
+    restart: unless-stopped
+
+    networks:
+      - docker-network
+
 
 networks:
   home-network:
     driver: bridge
-
+  docker-network:
+      driver: bridge
+      internal: true
 
 volumes:
   postgres_data:

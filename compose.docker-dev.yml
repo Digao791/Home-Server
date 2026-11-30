@@ -1,0 +1,27 @@
+name: home-docker-dev
+
+services:
+  docker-proxy:
+    image: haproxy:3.2-alpine
+
+    user: "0:0"
+
+    entrypoint: ["/usr/local/sbin/haproxy"]
+
+    command:
+      - "-db"
+      - "-f"
+      - "/usr/local/etc/haproxy/haproxy.cfg"
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+      - type: bind
+        source: ./infra/docker-proxy.cfg
+        target: /usr/local/etc/haproxy/haproxy.cfg
+        read_only: true
+        bind:
+          create_host_path: false
+
+    ports:
+      - "127.0.0.1:2375:2375"
