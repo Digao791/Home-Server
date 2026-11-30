@@ -44,6 +44,11 @@ app:
         ffprobe-path: ${FFPROBE_PATH:ffprobe}
         process-timeout-seconds: 30
 
+    host:
+        enabled: ${HOST_MONITORING_ENABLED:false}
+        hostname-path: ${HOST_HOSTNAME_PATH:/host/etc/hostname}
+        os-release-path: ${HOST_OS_RELEASE_PATH:/host/etc/os-release}
+
 server:
     servlet:
         session:

@@ -34,3 +34,6 @@ build/
 
 .env
 /cache/
+/data/
+/images/
+/storage/

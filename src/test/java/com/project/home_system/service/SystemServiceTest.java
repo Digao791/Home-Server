@@ -7,8 +7,11 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import com.project.home_system.config.StorageProperties;
 import com.project.home_system.dto.Cpu;
 import com.project.home_system.dto.Memory;
+import com.project.home_system.services.HostInfoService;
+import com.project.home_system.services.StorageMonitorService;
 import com.project.home_system.services.SystemService;
 
 import oshi.SystemInfo;
@@ -45,6 +48,15 @@ class SystemServiceTest {
     @Mock
     private Sensors sensors;
 
+    @Mock
+    private HostInfoService hostInfoService;
+
+    @Mock
+    private StorageMonitorService storageMonitorService;
+
+    @Mock
+    private StorageProperties storageProperties;
+
     private SystemService service;
 
     @BeforeEach
@@ -55,7 +67,12 @@ class SystemServiceTest {
         when(systemInfo.getOperatingSystem())
             .thenReturn(operatingSystem);
 
-        service = new SystemService(systemInfo);
+        service = new SystemService(
+                systemInfo,
+                hostInfoService,
+                storageMonitorService,
+                storageProperties
+        );
     }
 
     @Test

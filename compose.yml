@@ -1,26 +1,114 @@
 services:
-    database:
-      image: postgres:18-alpine
-      container_name: home-system-postgres
 
-      environment:
-        POSTGRES_DB: homesystem
-        POSTGRES_USER: homesystem
-        POSTGRES_PASSWORD: homesystem
+  database:
+    image: postgres:18-alpine
+    container_name: home-database
 
-      ports:
-        - "5432:5432"
+    environment:
+      POSTGRES_DB: homesystem
+      POSTGRES_USER: homesystem
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
 
-      volumes:
-        - home_system_data:/var/lib/postgresql
+    volumes:
+      - postgres_data:/var/lib/postgresql
 
-      healthcheck:
-        test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
-        interval: 5s
-        timeout: 5s
-        retries: 10
+    command:
+      - postgres
+      - -c
+      - shared_buffers=32MB
+      - -c
+      - max_connections=20
+      - -c
+      - work_mem=2MB
 
-      restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U homesystem -d homesystem"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+    mem_limit: 192m
+
+    restart: unless-stopped
+
+    networks:
+      - home-network
+
+
+  api:
+    image: home-system-api:1.0.0
+    container_name: home-api
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/homesystem
+      SPRING_DATASOURCE_USERNAME: homesystem
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: 4
+      SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE: 1
+
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD}
+
+      STORAGE_ROOT: /data/storage
+      THUMBNAIL_ROOT: /data/cache/photos
+
+      VIDEO_THUMBNAIL_ROOT: /data/cache/videos/thumbnails
+      VIDEO_METADATA_ROOT: /data/cache/videos/metadata
+
+      JAVA_TOOL_OPTIONS: >-
+        -Xms64m
+        -Xmx256m
+        -XX:+UseSerialGC
+        -XX:ActiveProcessorCount=2
+
+      LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_SECURITY: WARN
+      LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_WEB: WARN
+
+      HOST_MONITORING_ENABLED: "true"
+      HOST_HOSTNAME_PATH: /host/etc/hostname
+      HOST_OS_RELEASE_PATH: /host/etc/os-release
+
+    volumes:
+      - ./data/storage:/data/storage
+      - ./data/cache:/data/cache
+      - /etc/hostname:/host/etc/hostname:ro
+      - /etc/os-release:/host/etc/os-release:ro
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+    mem_limit: 512m
+
+    restart: unless-stopped
+
+    networks:
+      - home-network
+
+
+  web:
+    image: home-system-web:1.0.0
+    container_name: home-web
+
+    ports:
+      - "80:80"
+
+    depends_on:
+      - api
+
+    mem_limit: 64m
+
+    restart: unless-stopped
+
+    networks:
+      - home-network
+
+
+networks:
+  home-network:
+    driver: bridge
+
 
 volumes:
-  home_system_data:
+  postgres_data:
