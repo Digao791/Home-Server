@@ -8,6 +8,7 @@ import {
     Settings,
     LogOut,
     UserCircle,
+    Container,
     X
 } from 'lucide-react';
 
@@ -26,6 +27,7 @@ const navigation = [
     { name: 'Files', path: '/files', icon: Folder },
     { name: 'Photos', path: '/photos', icon: Image },
     { name: 'Videos', path: '/videos', icon: Video },
+    { name: 'Docker', path: '/docker', icon: Container},
     { name: 'Settings', path: '/settings', icon: Settings }
 ];
 

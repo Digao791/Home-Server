@@ -12,6 +12,7 @@ import { FilesPage } from './pages/FilesPage';
 import { MainLayout } from './layouts/MainLayout';
 import { PhotosPage } from './pages/PhotosPage';
 import { VideosPage } from './pages/VideosPage';
+import DockerPage from './pages/DockerPage';
 
 function PlaceholderPage({ title }: { title: string }) {
 
@@ -60,6 +61,11 @@ export default function App() {
                     <Route
                         path="videos"
                         element={<VideosPage />}
+                    />
+
+                    <Route
+                        path="docker"
+                        element={<DockerPage />}
                     />
 
                     <Route

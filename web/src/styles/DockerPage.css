@@ -1,0 +1,276 @@
+.docker-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.docker-page-header,
+.docker-card-header,
+.docker-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.docker-page-header h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+}
+
+.docker-page-header p {
+    opacity: 0.65;
+}
+
+.docker-connection {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.docker-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ef4444;
+}
+
+.docker-dot.connected {
+    background: #22c55e;
+}
+
+.docker-overview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.docker-metric-card,
+.docker-container-card {
+    background: var(--card-bg, #1b2432);
+    border: 1px solid var(--border-color, #334155);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.docker-metric-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.docker-metric-card svg {
+    color: #60a5fa;
+}
+
+.docker-metric-card strong {
+    font-size: 30px;
+}
+
+.docker-list {
+    display: grid;
+    gap: 12px;
+}
+
+.docker-card-title {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.docker-card-title h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+}
+
+.docker-card-title span,
+.docker-card-details {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.docker-card-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 18px;
+}
+
+.docker-state {
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #334155;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.docker-state.running {
+    color: #4ade80;
+    background: rgba(34, 197, 94, 0.12);
+}
+
+.docker-state.exited,
+.docker-state.dead {
+    color: #f87171;
+    background: rgba(239, 68, 68, 0.12);
+}
+
+.docker-tabs {
+    display: flex;
+    gap: 8px;
+}
+
+.docker-tabs button,
+.docker-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.docker-tabs button.active {
+    color: #60a5fa;
+    border-color: #60a5fa;
+}
+
+.docker-button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.docker-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+}
+
+.docker-search input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: inherit;
+}
+
+.docker-error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #f87171;
+}
+
+@media (max-width: 768px) {
+
+    .docker-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .docker-toolbar,
+    .docker-page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .docker-card-details {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .docker-card-header {
+        flex-wrap: wrap;
+    }
+}
+
+.docker-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 18px;
+    padding-top: 16px;
+
+    border-top: 1px solid var(--border-color, #334155);
+}
+
+.docker-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 8px 14px;
+
+    border: 1px solid #334155;
+    border-radius: 8px;
+
+    background: transparent;
+    color: inherit;
+
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.docker-action.start {
+    color: #4ade80;
+}
+
+.docker-action.stop {
+    color: #f87171;
+}
+
+.docker-action.restart {
+    color: #60a5fa;
+}
+
+.docker-action:not(:disabled):hover {
+    background: rgba(148, 163, 184, 0.12);
+}
+
+.docker-action:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.docker-protection {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.docker-action-error {
+    margin-top: 12px;
+    color: #f87171;
+    font-size: 13px;
+}
+
+.docker-spin {
+    animation: docker-spin 1s linear infinite;
+}
+
+@keyframes docker-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 480px) {
+
+    .docker-action {
+        flex: 1;
+        padding: 10px;
+    }
+}
