@@ -10,7 +10,7 @@ public record SystemInfoDTO(
     long uptimeSeconds,
     Cpu cpu,
     Memory memory,
-    List<Storage> storage,
+    List<StorageDTO> storage,
     Instant instant
 ) {
 }

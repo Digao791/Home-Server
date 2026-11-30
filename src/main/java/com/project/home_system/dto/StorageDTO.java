@@ -1,6 +1,6 @@
 package com.project.home_system.dto;
 
-public record Storage(
+public record StorageDTO(
     String name,
     String mountPoint,
     String fileSystem,
