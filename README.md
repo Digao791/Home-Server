@@ -1,88 +1,76 @@
-# Home-System
+# 🏠 Home-Server
 
-Home-System is a self-hosted home server management platform that centralizes personal applications, file storage, media libraries, system monitoring, and Docker container management through a single web interface.
+Home-Server is a self-hosted management dashboard for an internal home lab. It combines system monitoring, application bookmarks, file management, photo and video galleries, and controlled Docker visibility in one authenticated web interface.
 
-Designed for local network environments and resource-constrained devices such as Raspberry Pi.
+![Home-Server hero](web/src/assets/hero.png)
 
-## Features
+## ✨ Implemented features
 
-- **System Monitoring:** CPU, memory, temperature, storage, and uptime.
-- **Application Management:** application registration and health checks.
-- **File Management:** browse, upload, download, and organize files.
-- **Media Libraries:** photo galleries, video streaming, thumbnails, and metadata.
-- **Docker Management:** list images and containers, start, stop, and restart authorized containers.
-- **Security:** session-based authentication, CSRF protection, and restricted infrastructure access.
+- Session-based authentication with BCrypt password storage and CSRF protection.
+- Host dashboard with CPU, memory, uptime, operating system, architecture, and storage metrics.
+- Application registry with configurable health-check URLs and online/offline status.
+- Storage browser for listing, creating, renaming, moving, uploading, downloading, and deleting entries.
+- Photo gallery with nested albums, image delivery, and generated JPEG thumbnails.
+- Video gallery with streaming, FFprobe metadata, and FFmpeg thumbnails.
+- Docker status, container and image views, and protected lifecycle actions.
+- HTTP and HTTPS/Nginx deployment modes.
 
-## Technology Stack
+## 🧱 Technology
 
-| Layer | Technologies |
+| Area | Technology |
 |---|---|
-| Backend | Java 21, Spring Boot, Maven |
-| Frontend | React, TypeScript, Vite, SWR |
-| Database | PostgreSQL, Flyway |
-| Security | Spring Security, BCrypt |
-| Monitoring | OSHI |
-| Media Processing | Thumbnailator, FFmpeg, FFprobe |
-| Infrastructure | Docker, Docker Compose, HAProxy, Nginx |
+| Backend | Java 21, Spring Boot 4.2, Spring Security, Spring Data JPA |
+| Database | PostgreSQL 18, Flyway |
+| Frontend | React 19, TypeScript 7, Vite 8, React Router 7, SWR |
+| Infrastructure | Docker Compose, Nginx, HAProxy |
+| Media | Thumbnailator, FFmpeg, FFprobe, OSHI |
 
-## Architecture
+## 🚀 Quick start
 
-```mermaid
-flowchart LR
-    Browser --> Frontend["React / Nginx"]
-    Frontend --> Backend["Spring Boot"]
-    Backend --> Database["PostgreSQL"]
-    Backend --> Storage["File Storage"]
-    Backend --> Monitoring["OSHI"]
-    Backend --> Proxy["HAProxy"]
-    Proxy --> Docker["Docker Engine"]
-```
-
-The backend centralizes business logic, authentication, filesystem operations, and infrastructure communication. Docker Engine access is restricted through an HAProxy gateway.
-
-## Getting Started
-
-### Prerequisites
-
-- Docker and Docker Compose.
-- Git.
-
-### Installation
-
-```bash
-git clone https://github.com/Digao791/Home-Server.git
-cd Home-Server
-```
-
-Create a `.env` file with the required credentials:
+The standard deployment uses Docker Compose. Supply secrets through a local `.env` file:
 
 ```env
-DB_PASSWORD=your_database_password
+DB_PASSWORD=replace-with-a-database-password
 ADMIN_USERNAME=admin
-ADMIN_PASSWORD=your_secure_password
+ADMIN_PASSWORD=replace-with-an-admin-password
 ```
 
-Build and start the application:
+Build the API and web images, then start the stack:
 
-```bash
-docker compose up -d --build
+```powershell
+docker build -f infra/Dockerfile.api -t home-system-api:1.0.0 .
+docker build -f infra/Dockerfile.web -t home-system-web:1.0.0 .
+docker compose up -d
 ```
 
-Access the application through the configured frontend port.
+Open `http://localhost`. The API is behind Nginx at `/api/*`; PostgreSQL is not published to the host.
 
-For local development without containerizing the backend and frontend, refer to the development guide.
+> [!IMPORTANT]
+> Never commit real database or administrator passwords. `.env` is excluded by `.gitignore`.
 
-## Documentation
+For local development, the backend and frontend can run separately:
 
-| Document | Description |
-|---|---|
-| [Architecture](docs/ARCHITECTURE.md) | System components and communication |
-| [Development](docs/DEVELOPMENT.md) | Development environment, implementation, and testing |
-| [Docker Integration](docs/DOCKER.md) | Docker Engine communication and container management |
-| [Security](docs/SECURITY.md) | Authentication, authorization, and infrastructure security |
-| [Deployment](docs/DEPLOYMENT.md) | Docker and Raspberry Pi deployment |
-| [Roadmap](docs/ROADMAP.md) | Planned features and improvements |
+```powershell
+./mvnw spring-boot:run
+cd web
+npm ci
+npm run dev
+```
 
-## Project Objectives
+The frontend uses same-origin `/api/*` URLs, so Vite or an equivalent proxy must forward API traffic during local development. The repository's main Compose deployment provides that routing through Nginx.
 
-Home-System combines practical home server functionality with software engineering concepts, including system design, service communication, REST APIs, infrastructure management, automated testing, and ARM64 deployment.
+## 📚 Documentation
+
+- [Getting started](docs/getting-started.md)
+- [Architecture](docs/architecture.md)
+- [Engineering](docs/engineering.md)
+- [Development](docs/development.md)
+- [Reference](docs/reference.md)
+- [Operations](docs/operations.md)
+
+## ⚠️ Current boundaries
+
+- The Settings route is a placeholder in the React application.
+- `/api/user` is a minimal placeholder endpoint.
+- Docker integration is disabled unless `DOCKER_ENABLED=true`; container actions require both a `homesystem.managed=true` label and not a `homesystem.protected=true` label.
+- Video streaming is a direct file response and does not implement an HTTP range parser.
