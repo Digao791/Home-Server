@@ -37,3 +37,15 @@ build/
 /data/
 /images/
 /storage/
+
+### TLS / PKI ###
+*.key
+*.crt
+*.csr
+*.pem
+*.p12
+*.pfx
+
+/certificates/
+/certs/
+/tls/
