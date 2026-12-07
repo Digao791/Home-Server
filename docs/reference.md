@@ -11,6 +11,7 @@ All API routes require an authenticated session except `/api/auth/login`, `/api/
 | GET | `/api/auth/csrf` | Get CSRF token/header name |
 | GET | `/api/auth/me` | Current authenticated user |
 | GET | `/api/health` | Plain-text `OK` health response |
+| GET | `/api/user` | Minimal placeholder response containing the string `User` |
 | GET | `/api/applications` | List applications |
 | GET | `/api/applications/{id}` | Get application |
 | POST | `/api/applications` | Create application |
