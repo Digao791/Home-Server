@@ -59,6 +59,14 @@ Create a local PostgreSQL database named `homesystem` and start the backend:
 
 The default datasource in [`application.yml`](../src/main/resources/application.yml) uses `localhost:5432/homesystem`, username `homesystem`, and password `homesystem`. Flyway runs migrations before normal JPA validation (`ddl-auto: validate`). Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` before first startup if you do not want the development defaults.
 
+To test Docker integration while developing the backend locally, start the Docker proxy override:
+
+```powershell
+docker compose -f compose.docker-dev.yml up -d
+```
+
+The proxy publishes HAProxy on `127.0.0.1:2375` and forwards only its allow-listed Docker Engine routes. Start the backend with `DOCKER_ENABLED=true` and `DOCKER_HOST_URL=http://localhost:2375`.
+
 ## Local frontend
 
 ```powershell
@@ -67,7 +75,7 @@ npm ci
 npm run dev
 ```
 
-Vite's default output does not proxy `/api` by itself unless Vite configuration contains such a proxy. In the repository's Compose deployment Nginx handles this routing. If using the frontend separately, expose an API proxy or run both behind an HTTP reverse proxy.
+[`vite.config.ts`](../web/vite.config.ts) proxies `/api` to `http://localhost:8080`, so the frontend and backend can run separately on their default ports. In the repository's Compose deployment, Nginx handles this routing instead.
 
 ## HTTPS deployment
 
