@@ -38,6 +38,9 @@ services:
 
   api:
     image: home-system-api:1.0.0
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.api
     container_name: home-api
     labels:
       homesystem.protected: "true"
@@ -95,6 +98,9 @@ services:
 
   web:
     image: home-system-web:1.0.0
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.web
     container_name: home-web
     labels:
       homesystem.protected: "true"
