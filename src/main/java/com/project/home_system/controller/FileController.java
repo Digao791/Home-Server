@@ -64,20 +64,17 @@ public class FileController {
         @RequestParam String path
     ){
         Resource resource = storageService.downloadFile(path);
-        String dispotion = ContentDisposition
+        ContentDisposition contentDisposition = ContentDisposition
             .attachment()
             .filename(
                 resource.getFilename(),
                 StandardCharsets.UTF_8
             )
-            .build()
-            .toString();
+            .build();
 
         return ResponseEntity.ok()
                 .contentType(MediaType.APPLICATION_OCTET_STREAM)
-                .header(dispotion, 
-                    HttpHeaders.CONTENT_DISPOSITION,
-                    dispotion)
+                .headers(h -> h.setContentDisposition(contentDisposition))
                 .body(resource);
     }
 
