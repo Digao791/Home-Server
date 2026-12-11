@@ -51,3 +51,22 @@ jobs:
             ghcr.io/digao791/${{ matrix.name }}:latest
           cache-from: type=gha,scope=${{ matrix.name }}
           cache-to: type=gha,mode=max,scope=${{ matrix.name }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Connect Tailscale
+        uses: tailscale/github-action@v3
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      - name: Deploy on Pi
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.PI_SSH_KEY }}" > ~/.ssh/pi_deploy
+          chmod 600 ~/.ssh/pi_deploy
+          ssh -i ~/.ssh/pi_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new \
+            ${{ secrets.PI_USER }}@${{ secrets.PI_HOST }} homelab
