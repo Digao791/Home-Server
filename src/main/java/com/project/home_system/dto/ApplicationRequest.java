@@ -23,6 +23,9 @@ public record ApplicationRequest (
     @Size (max = 100)
     String icon,
 
+    @Size(max = 255)
+    String image,
+    
     @NotNull 
     Boolean enabled
 ){ }

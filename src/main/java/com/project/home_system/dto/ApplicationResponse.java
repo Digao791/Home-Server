@@ -9,6 +9,7 @@ public record ApplicationResponse(
     String url,
     String healthCheckUrl,
     String icon,
+    String image,
     boolean enabled,
     Instant createdAt,
     Instant updatedAt
