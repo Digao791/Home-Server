@@ -16,6 +16,7 @@ import com.project.home_system.dto.ApplicationHealthResponse;
 import com.project.home_system.dto.ApplicationRequest;
 import com.project.home_system.dto.ApplicationResponse;
 import com.project.home_system.services.ApplicationHealthService;
+import com.project.home_system.services.ApplicationRuntimeService;
 import com.project.home_system.services.ApplicationService;
 
 import jakarta.validation.Valid;
@@ -28,7 +29,8 @@ public class ApplicationController {
 
     private final ApplicationService applicationService;
     private final ApplicationHealthService applicationHealthService;
-    
+    private final ApplicationRuntimeService applicationRuntimeService;
+
     @GetMapping
     public List<ApplicationResponse> findAll() {
         return applicationService.findAll();
@@ -42,6 +44,18 @@ public class ApplicationController {
     @GetMapping("/{id}/health")
     public ApplicationHealthResponse checkHealth(@PathVariable Long id) {
         return applicationHealthService.checkHealth(id);
+    }
+
+    @PostMapping("/{id}/start")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void start(@PathVariable Long id) {
+        applicationRuntimeService.start(id);
+    }
+
+    @PostMapping("/{id}/stop")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void stop(@PathVariable Long id) {
+        applicationRuntimeService.stop(id);
     }
 
     @PostMapping
