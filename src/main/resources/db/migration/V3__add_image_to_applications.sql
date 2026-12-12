@@ -1,0 +1,1 @@
+ALTER TABLE applications ADD COLUMN image VARCHAR(255);
