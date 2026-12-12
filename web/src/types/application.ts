@@ -13,3 +13,13 @@ export interface Application extends ApplicationRequest{
     createdAt: string;
     updatedAt: string;
 }
+
+export type RuntimeState =
+    | 'NO_IMAGE' | 'NOT_CREATED' | 'STOPPED' | 'PARTIAL' | 'RUNNING';
+
+export interface ApplicationRuntime {
+    applicationId: number;
+    state: RuntimeState;
+    running: number;
+    total: number;
+}
