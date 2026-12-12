@@ -8,6 +8,12 @@ import type {
 } from '../types/application';
 
 import { ApiError } from '../api/client';
+import { useDockerImages } from '../hooks/useDockerImages';
+import {
+    isWebImage,
+    projectFromImage,
+    urlFromImage
+} from '../utils/applicationImage';
 
 interface ApplicationFormProps {
     application?: Application;
@@ -43,6 +49,30 @@ export function ApplicationForm({
         setForm(previous => ({
             ...previous,
             [field]: value
+        }));
+    }
+
+    const { data: images, error: imagesError } = useDockerImages();
+
+    const imageOptions = (images ?? [])
+        .flatMap(image => image.RepoTags ?? [])
+        .filter(isWebImage)
+        .sort();
+
+    if (form.image && !imageOptions.includes(form.image)) {
+        imageOptions.unshift(form.image);
+    }
+
+    function handleImageChange(value: string) {
+        const image = value || null;
+
+        setForm(previous => ({
+            ...previous,
+            image,
+            url: image ? urlFromImage(image) : previous.url,
+            name: image && !previous.name.trim()
+                ? projectFromImage(image)
+                : previous.name
         }));
     }
 
@@ -135,6 +165,23 @@ export function ApplicationForm({
                         updateField('description', e.target.value)
                     }
                 />
+
+            </label>
+
+                <label>
+                Docker image
+                <select
+                    value={form.image ?? ''}
+                    onChange={e => handleImageChange(e.target.value)}
+                >
+                    <option value="">No containers.</option>
+                    {imageOptions.map(tag => (
+                        <option key={tag} value={tag}>{tag}</option>
+                    ))}
+                </select>
+                {imagesError && (
+                    <small>It was not possible to list images.</small>
+                )}
             </label>
 
             <label>
