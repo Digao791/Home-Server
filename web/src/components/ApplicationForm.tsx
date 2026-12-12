@@ -27,6 +27,7 @@ export function ApplicationForm({
         url: application?.url ?? '',
         healthCheckUrl: application?.healthCheckUrl ?? '',
         icon: application?.icon ?? 'server',
+        image: application?.image?? null,
         enabled: application?.enabled ?? true
     });
 
