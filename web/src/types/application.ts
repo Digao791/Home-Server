@@ -4,6 +4,7 @@ export interface ApplicationRequest {
     url: string;
     healthCheckUrl: string | null;
     icon: string | null;
+    image: string | null;
     enabled: boolean;
 }
 
