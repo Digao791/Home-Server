@@ -80,6 +80,7 @@ public class ApplicationService {
         application.setHealthCheckUrl(request.healthCheckUrl());
         application.setIcon(request.icon());
         application.setEnabled(request.enabled());
+        application.setImage(request.image());
     }
     private Application findEntityById(Long id){
         return applicationRepository.findById(id)
@@ -97,6 +98,7 @@ public class ApplicationService {
             application.getUrl(),
             application.getHealthCheckUrl(),
             application.getIcon(),
+            application.getImage(),
             application.isEnabled(),
             application.getCreatedAt(),
             application.getUpdatedAt()
