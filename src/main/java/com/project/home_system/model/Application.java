@@ -47,6 +47,9 @@ public class Application {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
+    @Column(name = "image", length = 255)
+    private String image;
+
     @PrePersist 
     protected void onCreate(){
         createdAt = Instant.now();
