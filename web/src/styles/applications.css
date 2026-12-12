@@ -73,6 +73,18 @@
     color: #94a3b8;
 }
 
+.application-status.runtime-running { color: #4ade80; }
+.application-status.runtime-partial { color: #facc15; }
+.application-status.runtime-stopped,
+.application-status.runtime-not_created,
+.application-status.runtime-no_image { color: #94a3b8; }
+
+.application-spin { animation: application-spin 1s linear infinite; }
+
+@keyframes application-spin {
+    to { transform: rotate(360deg); }
+}
+
 .application-card h3 {
     margin: 0;
     font-size: 18px;
@@ -276,3 +288,4 @@
         padding: 28px;
     }
 }
+

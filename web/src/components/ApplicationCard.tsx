@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
     Server,
     Wallet,
@@ -6,11 +7,35 @@ import {
     Code,
     ExternalLink,
     Pencil,
-    Trash2
+    Trash2,
+    Play,
+    Square,
+    LoaderCircle
 } from 'lucide-react';
 
 import type { LucideIcon } from 'lucide-react';
-import type { Application } from '../types/application';
+
+import type {
+    Application,
+    RuntimeState
+} from '../types/application';
+
+import { ApiError } from '../api/client';
+import {
+    startApplication,
+    stopApplication
+} from '../api/applications';
+import { useApplicationRuntime } from '../hooks/useApplicationRuntime';
+
+type RuntimeAction = 'start' | 'stop';
+
+const runtimeLabels: Record<RuntimeState, string> = {
+    NO_IMAGE: 'No container',
+    NOT_CREATED: 'Not created',
+    STOPPED: 'Stopped',
+    PARTIAL: 'Partial',
+    RUNNING: 'Running'
+};
 
 interface ApplicationCardProps {
     application: Application;
@@ -50,6 +75,38 @@ export function ApplicationCard({
 
     const safeUrl = getSafeUrl(application.url);
 
+    const { data: runtime, mutate: refreshRuntime } =
+    useApplicationRuntime(application.id, Boolean(application.image));
+
+    const [pending, setPending] = useState<RuntimeAction | null>(null);
+    const [runtimeError, setRuntimeError] = useState<string | null>(null);
+
+    const state = runtime?.state;
+    const canStart = state === 'STOPPED' || state === 'PARTIAL';
+    const canStop = state === 'RUNNING' || state === 'PARTIAL';
+
+    async function handleRuntime(action: RuntimeAction) {
+
+        setPending(action);
+        setRuntimeError(null);
+
+        try {
+            await (action === 'start' ? startApplication : stopApplication)(
+                application.id
+            );
+        } catch (exception) {
+            setRuntimeError(
+                exception instanceof ApiError && exception.status === 403
+                    ? 'Containers are not managed by Home-System.'
+                    : `Could not ${action} application.`
+            );
+            
+        } finally {
+            setPending(null);
+            await refreshRuntime();
+        }
+    }
+
     return (
         <article className="application-card">
 
@@ -59,13 +116,20 @@ export function ApplicationCard({
                     <Icon size={26} />
                 </div>
 
-                <span className={
-                    application.enabled
-                        ? 'application-status enabled'
-                        : 'application-status disabled'
-                }>
-                    {application.enabled ? 'Enabled' : 'Disabled'}
-                </span>
+                {state ? (
+                    <span className={`application-status runtime-${state.toLowerCase()}`}>
+                        {runtimeLabels[state]}
+                        {state === 'PARTIAL' && ` ${runtime.running}/${runtime.total}`}
+                    </span>
+                ) : (
+                    <span className={
+                        application.enabled
+                            ? 'application-status enabled'
+                            : 'application-status disabled'
+                    }>
+                        {application.enabled ? 'Enabled' : 'Disabled'}
+                    </span>
+                )}
 
             </div>
 
@@ -97,7 +161,34 @@ export function ApplicationCard({
                     </span>
                 )}
 
+                
+
                 <div className="application-actions">
+                    {canStart && (
+                        <button
+                            className="icon-button"
+                            aria-label={`Start ${application.name}`}
+                            disabled={pending !== null}
+                            onClick={() => void handleRuntime('start')}
+                        >
+                            {pending === 'start'
+                                ? <LoaderCircle size={18} className="application-spin" />
+                                : <Play size={18} />}
+                        </button>
+                    )}
+
+                    {canStop && (
+                        <button
+                            className="icon-button"
+                            aria-label={`Stop ${application.name}`}
+                            disabled={pending !== null}
+                            onClick={() => void handleRuntime('stop')}
+                        >
+                            {pending === 'stop'
+                                ? <LoaderCircle size={18} className="application-spin" />
+                                : <Square size={18} />}
+                        </button>
+                    )}
 
                     {onEdit && (
                         <button
@@ -120,8 +211,14 @@ export function ApplicationCard({
                     )}
 
                 </div>
-
+                
             </div>
+
+            {runtimeError && (
+                <p role="alert" className="application-error">
+                    {runtimeError}
+                </p>
+            )}
 
         </article>
     );
