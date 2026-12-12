@@ -50,6 +50,7 @@ class ApplicationServiceTest {
             "http://localhost:3000",
             "http://localhost:8081/actuator/health",
             "wallet",
+            "image1",
             true
         );
     }

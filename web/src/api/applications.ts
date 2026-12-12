@@ -2,7 +2,8 @@ import { apiRequest } from './client';
 
 import type {
     Application,
-    ApplicationRequest
+    ApplicationRequest,
+    ApplicationRuntime
 } from '../types/application';
 
 const BASE_URL = '/api/applications';
@@ -43,4 +44,16 @@ export function deleteApplication(id: number): Promise<void> {
     return apiRequest<void>(`${BASE_URL}/${id}`, {
         method: 'DELETE'
     });
+}
+
+export function getApplicationRuntime(id: number): Promise<ApplicationRuntime> {
+    return apiRequest<ApplicationRuntime>(`${BASE_URL}/${id}/runtime`);
+}
+
+export function startApplication(id: number): Promise<void> {
+    return apiRequest<void>(`${BASE_URL}/${id}/start`, { method: 'POST' });
+}
+
+export function stopApplication(id: number): Promise<void> {
+    return apiRequest<void>(`${BASE_URL}/${id}/stop`, { method: 'POST' });
 }
