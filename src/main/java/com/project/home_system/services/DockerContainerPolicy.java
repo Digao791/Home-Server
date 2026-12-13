@@ -20,13 +20,5 @@ public class DockerContainerPolicy {
                     "This container is protected"
             );
         }
-
-        if (!container.isManaged()) {
-
-            throw new ResponseStatusException(
-                    HttpStatus.FORBIDDEN,
-                    "This container is not managed by Home-System"
-            );
-        }
     }
 }

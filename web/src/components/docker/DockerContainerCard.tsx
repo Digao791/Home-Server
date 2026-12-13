@@ -139,13 +139,6 @@ export default function DockerContainerCard({
                         Protected system container
                     </div>
 
-                ) : !container.manageable ? (
-
-                    <div className="docker-protection">
-                        <Lock size={18} />
-                        Unmanaged container
-                    </div>
-
                 ) : (
 
                     <>

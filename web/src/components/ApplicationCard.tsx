@@ -97,7 +97,7 @@ export function ApplicationCard({
         } catch (exception) {
             setRuntimeError(
                 exception instanceof ApiError && exception.status === 403
-                    ? 'Containers are not managed by Home-System.'
+                    ? 'This application is protected.'
                     : `Could not ${action} application.`
             );
             
