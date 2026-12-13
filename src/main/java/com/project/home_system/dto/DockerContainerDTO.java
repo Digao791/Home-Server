@@ -35,15 +35,6 @@ public record DockerContainerDTO(
 
 ) {
 
-    @JsonProperty("managed")
-    public boolean isManaged() {
-
-        return labels != null &&
-                "true".equalsIgnoreCase(
-                    labels.get("homesystem.managed")
-                );
-    }
-
     @JsonProperty("protectedContainer")
     public boolean isProtectedContainer() {
 
@@ -56,7 +47,7 @@ public record DockerContainerDTO(
     @JsonProperty("manageable")
     public boolean isManageable() {
 
-        return isManaged() && !isProtectedContainer();
+        return !isProtectedContainer();
     }
 
 }
