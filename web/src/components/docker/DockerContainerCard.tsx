@@ -6,7 +6,6 @@ import {
     Square,
     RefreshCw,
     ShieldCheck,
-    Lock,
     LoaderCircle
 } from "lucide-react";
 
