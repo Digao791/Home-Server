@@ -27,8 +27,6 @@ export interface DockerContainer {
     State: string;
     Status: string;
     Created: number;
-
-    managed: boolean;
     protectedContainer: boolean;
     manageable: boolean;
 }
